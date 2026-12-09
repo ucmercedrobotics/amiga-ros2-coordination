@@ -1,0 +1,21 @@
+# Packages this repo's CI builds and tests, as paths in the core's workspace:
+# the core is checked out at the root and this repo under
+# external/amiga-task-shedding, as `make deps-paper` lays them out. The core's
+# scripts/ci/run_tests.sh reads this list.
+
+# From the core: what the packages below build against or test with.
+amiga_interfaces
+amiga-ros2-nav/amiga_navigation_interfaces
+amiga_vlm/amiga_vlm_interfaces
+amiga_llm/amiga_llm_interfaces
+amiga_ros2_behavior_tree
+amiga_lora
+amiga_llm/amiga_llm_bridge
+amiga_bt_replanning
+
+# This repo.
+external/amiga-task-shedding/amiga_shedding_interfaces
+external/amiga-task-shedding/amiga_ros2_comms
+external/amiga-task-shedding/amiga_ros2_coordinator
+external/amiga-task-shedding/amiga_shedding_agents
+external/amiga-task-shedding/amiga_shedding_bringup
