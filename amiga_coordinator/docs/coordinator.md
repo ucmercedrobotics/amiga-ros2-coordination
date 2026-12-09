@@ -47,7 +47,7 @@ export AGENT_API_BASE=http://100.88.70.65:8000/v1
 make llm-demo                   # sim, real LLMs, real BT failure, real auction
 ```
 
-See [`scripts/demo_llm_auction.sh`](../../scripts/demo_llm_auction.sh) for the
+See [`experiments/demo_llm_auction.sh`](../../experiments/demo_llm_auction.sh) for the
 full explanation and the tmux layout it brings up.
 
 For a bench run without a model endpoint, or to reproduce one specific
