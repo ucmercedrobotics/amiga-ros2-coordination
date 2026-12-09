@@ -27,6 +27,7 @@ amiga-ros2-bridge:
 
 ```bash
 make deps-paper      # imports this repo into external/amiga-task-shedding
+make deps-sim        # the Gazebo simulation, for fleet-sim and the demos
 make build-image     # once
 make bash            # a shell in the image, with the workspace mounted
 colcon build && source install/setup.bash

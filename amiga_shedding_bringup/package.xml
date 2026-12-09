@@ -9,6 +9,7 @@
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <!-- From amiga-ros2-sim (`make deps-sim` in the core). -->
   <exec_depend>amiga_ros2_gazebo</exec_depend>
   <exec_depend>amiga_lora</exec_depend>
   <exec_depend>amiga_ros2_comms</exec_depend>
