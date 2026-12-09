@@ -71,8 +71,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from registry import FLEET_SCENARIOS, SINGLE_SCENARIOS  # noqa: E402
 
-# Point this at your schema (same one bt.cpp validates against).
-XSD_PATH = "/amiga-ros2-bridge/amiga_ros2_behavior_tree/schemas/amiga_btcpp.xsd"
+# The schema bt.cpp validates against: the behaviour tree's installed copy,
+# unless AMIGA_XSD_PATH says otherwise.
+def _default_xsd():
+    try:
+        from ament_index_python.packages import get_package_share_directory
+
+        share = get_package_share_directory("amiga_ros2_behavior_tree")
+    except Exception:  # noqa: BLE001 - PackageNotFoundError, or no ament at all
+        return "/amiga-ros2-bridge/amiga_ros2_behavior_tree/schemas/amiga_btcpp.xsd"
+    return os.path.join(share, "schemas", "amiga_btcpp.xsd")
+
+
+XSD_PATH = os.environ.get("AMIGA_XSD_PATH") or _default_xsd()
 
 
 def _scenario(rec):

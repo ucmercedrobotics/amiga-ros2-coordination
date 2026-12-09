@@ -280,9 +280,10 @@ def test_capabilities_are_read_from_the_mission_schema():
     robot can be given at all, so it is the only statement of its capabilities
     that cannot quietly disagree with reality.
     """
+    from ament_index_python.packages import get_package_share_directory
+
     schema = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-        "amiga_ros2_behavior_tree",
+        get_package_share_directory("amiga_ros2_behavior_tree"),
         "schemas",
         "amiga_btcpp.xsd",
     )

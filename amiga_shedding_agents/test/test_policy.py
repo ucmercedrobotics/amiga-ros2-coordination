@@ -44,9 +44,12 @@ from amiga_ros2_comms.codec import (  # noqa: E402
     cap_mask,
 )
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ament_index_python.packages import get_package_share_directory  # noqa: E402
 
-EXAMPLES = os.path.join(REPO, "amiga_ros2_behavior_tree", "examples")
+#: The example missions ship with the behaviour tree, in the core.
+EXAMPLES = os.path.join(
+    get_package_share_directory("amiga_ros2_behavior_tree"), "examples"
+)
 
 
 def example(name: str) -> str:

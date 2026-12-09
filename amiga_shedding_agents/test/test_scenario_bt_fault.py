@@ -35,7 +35,23 @@ from amiga_ros2_comms.codec import (  # noqa: E402
 )
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MISSION = os.path.join(REPO, "amiga_ros2_behavior_tree", "examples", "sample_leafs.xml")
+
+
+def _bt_examples():
+    """The example missions, installed with the behaviour tree in the core.
+
+    Empty when the workspace is not sourced; the skip mark below covers that.
+    """
+    try:
+        from ament_index_python.packages import get_package_share_directory
+
+        share = get_package_share_directory("amiga_ros2_behavior_tree")
+    except Exception:  # noqa: BLE001 - PackageNotFoundError, or no ament at all
+        return ""
+    return os.path.join(share, "examples")
+
+
+MISSION = os.path.join(_bt_examples(), "sample_leafs.xml")
 
 #: Long enough for the tree to reach tree 10, fail, and finish. The mission is
 #: driven by mock action servers with fixed 500 ms feedback steps, so this is a
@@ -199,7 +215,7 @@ def test_the_fault_resolves_to_work_the_fleet_could_take_on(fault_events):
 # wants a sourced workspace -- the imports below need one.)
 # ---------------------------------------------------------------------------
 
-EXAMPLES = os.path.join(REPO, "amiga_ros2_behavior_tree", "examples")
+EXAMPLES = _bt_examples()
 DEMO_SOURCE = os.path.join(EXAMPLES, "sample_20_64.bin")
 DEMO_PEERS = [
     os.path.join(EXAMPLES, name) for name in ("sample_22_66.bin", "sample_24_68.bin")

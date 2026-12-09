@@ -801,10 +801,10 @@ def test_the_capability_vocabulary_is_the_behaviour_trees_action_group():
 
 
 def _installed_schema() -> str:
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    from ament_index_python.packages import get_package_share_directory
+
     return os.path.join(
-        os.path.dirname(here),
-        "amiga_ros2_behavior_tree",
+        get_package_share_directory("amiga_ros2_behavior_tree"),
         "schemas",
         "amiga_btcpp.xsd",
     )

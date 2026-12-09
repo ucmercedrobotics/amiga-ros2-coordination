@@ -25,10 +25,12 @@ from amiga_shedding_agents.taxonomy import FaultClass  # noqa: E402
 from amiga_ros2_comms.codec import Capability, ReasonCode, cap_mask  # noqa: E402
 
 
-REPO = os.path.dirname(PACKAGE_ROOT)
+from ament_index_python.packages import get_package_share_directory  # noqa: E402
 
-
-EXAMPLES = os.path.join(REPO, "amiga_ros2_behavior_tree", "examples")
+#: The example missions ship with the behaviour tree, in the core.
+EXAMPLES = os.path.join(
+    get_package_share_directory("amiga_ros2_behavior_tree"), "examples"
+)
 
 
 def example(name: str) -> str:
