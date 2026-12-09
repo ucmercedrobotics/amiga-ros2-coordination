@@ -82,7 +82,7 @@ cd "$PROJECT_PATH" || exit 1
 # actually start, not a loose substring, so teardown never kills its own
 # caller and never misses an orphan.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_ros2_(gazebo|behavior_tree)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null

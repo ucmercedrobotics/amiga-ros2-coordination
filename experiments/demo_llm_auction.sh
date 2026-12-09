@@ -146,7 +146,7 @@ cd "$PROJECT_PATH" || exit 1
 # actually starts: the gz server's argv[0] is literally `ign`, and a launch is
 # always exec'd through .../bin/ros2.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_ros2_(gazebo|behavior_tree)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null

@@ -192,7 +192,7 @@ cd "$PROJECT_PATH" || exit 1
 # matches any shell whose own arguments happen to mention it -- including the
 # one that called this function, which it then kills.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_ros2_(gazebo|behavior_tree)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
