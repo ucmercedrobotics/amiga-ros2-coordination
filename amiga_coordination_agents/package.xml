@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>amiga_shedding_agents</name>
+  <name>amiga_coordination_agents</name>
   <version>0.0.0</version>
-  <description>Fleet task-shedding agents for the Amiga: triage, note interpretation and the mission bridge</description>
+  <description>Fleet coordination agents for the Amiga: triage, note interpretation and the mission bridge</description>
   <maintainer email="appuser@todo.todo">appuser</maintainer>
   <license>Apache-2.0</license>
 
@@ -14,7 +14,7 @@
   <depend>nav2_msgs</depend>
   <depend>ament_index_python</depend>
   <depend>amiga_interfaces</depend>
-  <depend>amiga_shedding_interfaces</depend>
+  <depend>amiga_coordination_interfaces</depend>
   <depend>amiga_navigation_interfaces</depend>
   <depend>python3-jinja2</depend>
   <depend>python3-lxml</depend>

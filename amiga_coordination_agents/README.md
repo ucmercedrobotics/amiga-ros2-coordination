@@ -1,6 +1,6 @@
-# amiga_shedding_agents
+# amiga_coordination_agents
 
-The task-shedding agents: where one robot's replanning stack meets the fleet.
+The coordination agents: where one robot's replanning stack meets the fleet.
 Three nodes run beside the replanning loop from
 [`amiga_bt_replanning`](../amiga_bt_replanning/README.md) (planner, arbiter,
 world state) and import its libraries, never the other way round. They talk to
@@ -198,8 +198,8 @@ The planner, arbiter and world state are listed in the core README.
 
 | Agent | Subscribes | Publishes | Services |
 | --- | --- | --- | --- |
-| `triage` | `/bt/status_change`, `/rosout`, `/world_state`, `/mission/xml`, `/mission/abort`, `/mission/planner_status` | `/mission/fault_route`, `/coordination/infeasible` | `/coordination/interpret_anomaly` (`amiga_shedding_interfaces/srv/InterpretAnomaly`) |
-| `note` | — | — | `/coordination/interpret_note` (`amiga_shedding_interfaces/srv/InterpretNote`) |
+| `triage` | `/bt/status_change`, `/rosout`, `/world_state`, `/mission/xml`, `/mission/abort`, `/mission/planner_status` | `/mission/fault_route`, `/coordination/infeasible` | `/coordination/interpret_anomaly` (`amiga_coordination_interfaces/srv/InterpretAnomaly`) |
+| `note` | — | — | `/coordination/interpret_note` (`amiga_coordination_interfaces/srv/InterpretNote`) |
 | `mission_bridge` | `mission/xml` | `mission/coordination_state` (latched JSON) | — |
 
 `mission_bridge` is the only node here whose topic names are *relative*, so a
@@ -235,15 +235,15 @@ also makes it a readiness signal, since the startup snapshot latches.
 Inside the container (`make bash`), from `/amiga-ros2-bridge`:
 
 ```bash
-colcon build --packages-up-to amiga_shedding_agents
+colcon build --packages-up-to amiga_coordination_agents
 source install/setup.bash
 
-ros2 launch amiga_shedding_agents agents.launch.py   # core loop + triage, note, mission bridge
-ros2 run amiga_shedding_agents triage                # one agent
+ros2 launch amiga_coordination_agents agents.launch.py   # core loop + triage, note, mission bridge
+ros2 run amiga_coordination_agents triage                # one agent
 
 # One robot's stack inside a fleet. `make sim ROBOT_COUNT=3 AGENTS=true`
 # includes this per robot; see the remap note above.
-ros2 launch amiga_shedding_agents robot_agents.launch.py namespace:=amiga2
+ros2 launch amiga_coordination_agents robot_agents.launch.py namespace:=amiga2
 ```
 
 There is no wrapper script. `setup.cfg` sets the console-script shebang to

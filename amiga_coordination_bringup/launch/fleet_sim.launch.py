@@ -1,4 +1,4 @@
-"""A simulated task-shedding fleet: the core simulation plus, per robot, the
+"""A simulated coordinating fleet: the core simulation plus, per robot, the
 radio, the coordinator and the agents.
 
 The robots themselves -- Gazebo, the hardware shims, Nav2, the arm, the
@@ -10,13 +10,13 @@ through. This file adds what the paper needs on top:
 * per robot, a LoRa bridge, a reliability node, the mission bridge and the
   coordinator;
 * per robot, with ``launch_agents:=true``, the agent stack from
-  ``amiga_shedding_agents/robot_agents.launch.py``.
+  ``amiga_coordination_agents/robot_agents.launch.py``.
 
 A robot's namespace and fleet id are worked out the same way
 ``sim_bringup.launch.py`` works them out, so the two halves agree on which robot
 is which.
 
-    ros2 launch amiga_shedding_bringup fleet_sim.launch.py robot_count:=3 \\
+    ros2 launch amiga_coordination_bringup fleet_sim.launch.py robot_count:=3 \\
         launch_agents:=true
 """
 
@@ -120,7 +120,7 @@ def coordination_nodes(
         # coordinator's mission port never hears anything and this robot never
         # bids -- which is the deliberate safe default, not a failure.
         Node(
-            package="amiga_shedding_agents",
+            package="amiga_coordination_agents",
             executable="mission_bridge",
             name="mission_bridge",
             namespace=ns,
@@ -327,7 +327,7 @@ def launch_setup(context, *args, **kwargs):
         if launch_agents:
             actions.append(
                 _include(
-                    "amiga_shedding_agents",
+                    "amiga_coordination_agents",
                     "robot_agents.launch.py",
                     namespace=ns,
                     use_sim_time="true",
@@ -430,7 +430,7 @@ def generate_launch_description():
                 description="Start a full LLM agent stack per robot (world "
                 "state, arbiter, mission planner, triage). Off by default "
                 "because every one of them needs a model endpoint -- set "
-                "AGENT_MODEL/AGENT_API_BASE first, see amiga_shedding_agents. It "
+                "AGENT_MODEL/AGENT_API_BASE first, see amiga_coordination_agents. It "
                 "also switches the coordinators' use_triage_agent, so with this "
                 "false they fall back to the local stub interpreter rather than "
                 "waiting 45 s on a service nobody serves.",

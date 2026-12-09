@@ -2,7 +2,7 @@ import os
 from glob import glob
 from setuptools import setup
 
-package_name = "amiga_shedding_bringup"
+package_name = "amiga_coordination_bringup"
 
 setup(
     name=package_name,
@@ -20,7 +20,7 @@ setup(
     zip_safe=True,
     maintainer="appuser",
     maintainer_email="appuser@todo.todo",
-    description="Launch files for a simulated task-shedding fleet",
+    description="Launch files for a simulated coordinating fleet",
     license="Apache-2.0",
     tests_require=["pytest"],
 )

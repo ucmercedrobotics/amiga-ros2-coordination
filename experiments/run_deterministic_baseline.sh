@@ -8,7 +8,7 @@
 #   taxonomy        no model either, but classifies the fault text through
 #                   a frozen fault taxonomy + decision table
 #                   (amiga_bt_replanning/runtime/taxonomy.py and
-#                   amiga_shedding_agents/taxonomy.py)
+#                   amiga_coordination_agents/taxonomy.py)
 #
 #   single-robot (research_harness.py) -- 3 scenarios
 #     missing_tree     accept        continue the row around the gap
@@ -52,7 +52,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 PROJECT_PATH="$(cd -- "$SCRIPT_DIR/.." && pwd)"
-AGENTS_DIR="$PROJECT_PATH/amiga_shedding_agents"
+AGENTS_DIR="$PROJECT_PATH/amiga_coordination_agents"
 EXPERIMENTS_DIR="$SCRIPT_DIR"
 
 TRIALS="${1:-${TRIALS:-5}}"

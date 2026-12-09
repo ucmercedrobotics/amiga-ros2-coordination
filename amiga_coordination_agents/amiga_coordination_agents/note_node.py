@@ -46,7 +46,7 @@ import json
 from threading import Lock
 from typing import Dict
 
-from amiga_shedding_interfaces.srv import InterpretNote
+from amiga_coordination_interfaces.srv import InterpretNote
 from amiga_comms.codec import COST_MAX, Target, TargetKind
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.node import Node

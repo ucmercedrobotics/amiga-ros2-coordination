@@ -11,7 +11,7 @@ import os
 
 import pytest
 
-PACKAGE = "amiga_shedding_agents"
+PACKAGE = "amiga_coordination_agents"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(HERE), PACKAGE)
 

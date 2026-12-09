@@ -1,6 +1,6 @@
-# amiga_shedding_bringup
+# amiga_coordination_bringup
 
-Launch files for a simulated task-shedding fleet.
+Launch files for a simulated coordinating fleet.
 
 `fleet_sim.launch.py` includes the core simulation
 (`amiga_gazebo`'s `sim_bringup.launch.py`) unchanged and adds, per robot,
@@ -9,8 +9,8 @@ plus the agents with `launch_agents:=true`. Every argument `sim_bringup` takes
 can be given here too.
 
 ```bash
-ros2 launch amiga_shedding_bringup fleet_sim.launch.py robot_count:=3
-ros2 launch amiga_shedding_bringup fleet_sim.launch.py robot_count:=3 launch_agents:=true
+ros2 launch amiga_coordination_bringup fleet_sim.launch.py robot_count:=3
+ros2 launch amiga_coordination_bringup fleet_sim.launch.py robot_count:=3 launch_agents:=true
 ```
 
 `make fleet-sim` runs the first; `ROBOT_COUNT`, `AGENTS`, `VLM`, `COORDINATION`

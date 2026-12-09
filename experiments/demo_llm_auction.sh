@@ -146,7 +146,7 @@ cd "$PROJECT_PATH" || exit 1
 # actually starts: the gz server's argv[0] is literally `ign`, and a launch is
 # always exec'd through .../bin/ros2.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|coordination_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -172,7 +172,7 @@ fi
 
 if [ -z "${AGENT_MODEL:-}" ]; then
     echo "AGENT_MODEL is not set." >&2
-    echo "export AGENT_MODEL=... and AGENT_API_BASE=... first (amiga_shedding_agents/README.md)" >&2
+    echo "export AGENT_MODEL=... and AGENT_API_BASE=... first (amiga_coordination_agents/README.md)" >&2
     echo "-- the whole point of this demo is watching a real model repair and auction a plan." >&2
     exit 1
 fi
@@ -302,7 +302,7 @@ tmux set -g mouse on
 tmux set -g history-limit 500000
 tmux new-window -t "$SESSION" -n sim
 tmux send-keys -t "$SESSION:sim" \
-    "ros2 launch amiga_shedding_bringup fleet_sim.launch.py robot_count:=${ROBOT_COUNT} robot_name_prefix:=${ROBOT_PREFIX} mission_port_base:=${BASE_PORT} headless:=${HEADLESS} launch_bt:=false launch_coordination:=true launch_agents:=true objective_gating:=true broken_sampler_robot:=${FAIL_ROBOT} broken_sampler_mode:=${SAMPLER_FAILURE_MODE} ${LORA_LAUNCH_ARGS} 2>&1 | tee ${LOG_DIR}/sim.log" C-m
+    "ros2 launch amiga_coordination_bringup fleet_sim.launch.py robot_count:=${ROBOT_COUNT} robot_name_prefix:=${ROBOT_PREFIX} mission_port_base:=${BASE_PORT} headless:=${HEADLESS} launch_bt:=false launch_coordination:=true launch_agents:=true objective_gating:=true broken_sampler_robot:=${FAIL_ROBOT} broken_sampler_mode:=${SAMPLER_FAILURE_MODE} ${LORA_LAUNCH_ARGS} 2>&1 | tee ${LOG_DIR}/sim.log" C-m
 
 for i in $(seq 1 "$ROBOT_COUNT"); do
     ns="$(namespace_for "$i")"

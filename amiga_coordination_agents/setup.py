@@ -2,7 +2,7 @@ import os
 from glob import glob
 from setuptools import find_packages, setup
 
-package_name = "amiga_shedding_agents"
+package_name = "amiga_coordination_agents"
 
 
 def prompt_data_files():
@@ -37,14 +37,14 @@ setup(
     zip_safe=True,
     maintainer="appuser",
     maintainer_email="appuser@todo.todo",
-    description="Fleet task-shedding agents for the Amiga: triage, note interpretation and the mission bridge",
+    description="Fleet coordination agents for the Amiga: triage, note interpretation and the mission bridge",
     license="Apache-2.0",
     tests_require=["pytest"],
     entry_points={
         "console_scripts": [
-            "triage = amiga_shedding_agents.triage_node:main",
-            "note = amiga_shedding_agents.note_node:main",
-            "mission_bridge = amiga_shedding_agents.mission_bridge_node:main",
+            "triage = amiga_coordination_agents.triage_node:main",
+            "note = amiga_coordination_agents.note_node:main",
+            "mission_bridge = amiga_coordination_agents.mission_bridge_node:main",
         ],
     },
 )

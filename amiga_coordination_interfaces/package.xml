@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>amiga_shedding_interfaces</name>
+  <name>amiga_coordination_interfaces</name>
   <version>0.0.1</version>
-  <description>Services the task-shedding coordinator calls on the triage and note agents</description>
+  <description>Services the coordinator calls on the triage and note agents</description>
   <maintainer email="maintainer@example.com">Amiga</maintainer>
   <license>Apache-2.0</license>
 

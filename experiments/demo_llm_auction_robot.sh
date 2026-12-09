@@ -82,7 +82,7 @@ cd "$PROJECT_PATH" || exit 1
 # actually start, not a loose substring, so teardown never kills its own
 # caller and never misses an orphan.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|coordination_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -106,7 +106,7 @@ fi
 
 if [ -z "${AGENT_MODEL:-}" ]; then
     echo "AGENT_MODEL is not set." >&2
-    echo "export AGENT_MODEL=... and AGENT_API_BASE=... first (amiga_shedding_agents/README.md)" >&2
+    echo "export AGENT_MODEL=... and AGENT_API_BASE=... first (amiga_coordination_agents/README.md)" >&2
     exit 1
 fi
 
@@ -179,7 +179,7 @@ tmux set -g history-limit 500000
 
 tmux new-window -t "$SESSION" -n sim
 tmux send-keys -t "$SESSION:sim" \
-    "ros2 launch amiga_shedding_bringup fleet_sim.launch.py robot_count:=1 mission_port_base:=${BASE_PORT} headless:=${HEADLESS} launch_bt:=false launch_coordination:=true launch_agents:=true objective_gating:=true node_id:=${ROBOT_ID} broken_sampler_robot:=${FAIL_ROBOT} broken_sampler_mode:=${SAMPLER_FAILURE_MODE} ${LORA_LAUNCH_ARGS} 2>&1 | tee ${LOG_DIR}/sim.log" C-m
+    "ros2 launch amiga_coordination_bringup fleet_sim.launch.py robot_count:=1 mission_port_base:=${BASE_PORT} headless:=${HEADLESS} launch_bt:=false launch_coordination:=true launch_agents:=true objective_gating:=true node_id:=${ROBOT_ID} broken_sampler_robot:=${FAIL_ROBOT} broken_sampler_mode:=${SAMPLER_FAILURE_MODE} ${LORA_LAUNCH_ARGS} 2>&1 | tee ${LOG_DIR}/sim.log" C-m
 
 tmux new-window -t "$SESSION" -n bt
 tmux send-keys -t "$SESSION:bt" \

@@ -40,7 +40,7 @@
 # the fleet-coordination layer the multi-robot demos already cover.
 #
 # Needs AGENT_MODEL / AGENT_API_BASE and VLM_URL, same as demo_vlm_human.sh.
-# See amiga_shedding_agents/README.md.
+# See amiga_coordination_agents/README.md.
 #
 # Usage:
 #   export AGENT_MODEL=hosted_vllm/openai/gpt-oss-120b
@@ -87,7 +87,7 @@ cd "$PROJECT_PATH" || exit 1
 # matches any shell whose own arguments happen to mention it -- including the
 # one that called this function, which it then kills.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|coordination_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -113,7 +113,7 @@ fi
 if [ -z "${AGENT_MODEL:-}" ] || [ -z "${AGENT_API_BASE:-}" ]; then
     echo "AGENT_MODEL / AGENT_API_BASE are not both set." >&2
     echo "That is the REASONING model -- it makes every decision." >&2
-    echo "See amiga_shedding_agents/README.md." >&2
+    echo "See amiga_coordination_agents/README.md." >&2
     exit 1
 fi
 
@@ -175,7 +175,7 @@ tmux set -g history-limit 500000
 
 tmux new-window -t "$SESSION" -n sim
 tmux send-keys -t "$SESSION:sim" \
-    "ros2 launch amiga_shedding_bringup fleet_sim.launch.py robot_count:=${ROBOT_COUNT} robot_name_prefix:=${ROBOT_PREFIX} mission_port_base:=${BASE_PORT} headless:=${HEADLESS} launch_bt:=false launch_coordination:=true launch_agents:=true launch_vlm:=true vlm_url:=${VLM_URL} remove_tree:=${MISSING_TREE} ltl_verification:=false objective_gating:=true 2>&1 | tee ${LOG_DIR}/sim.log" C-m
+    "ros2 launch amiga_coordination_bringup fleet_sim.launch.py robot_count:=${ROBOT_COUNT} robot_name_prefix:=${ROBOT_PREFIX} mission_port_base:=${BASE_PORT} headless:=${HEADLESS} launch_bt:=false launch_coordination:=true launch_agents:=true launch_vlm:=true vlm_url:=${VLM_URL} remove_tree:=${MISSING_TREE} ltl_verification:=false objective_gating:=true 2>&1 | tee ${LOG_DIR}/sim.log" C-m
 
 tmux new-window -t "$SESSION" -n bt1
 tmux send-keys -t "$SESSION:bt1" \

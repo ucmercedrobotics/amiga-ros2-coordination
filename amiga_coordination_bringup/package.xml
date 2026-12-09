@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>amiga_shedding_bringup</name>
+  <name>amiga_coordination_bringup</name>
   <version>0.0.0</version>
-  <description>Launch files for a simulated task-shedding fleet: the core simulation plus the radio, coordinator and agents per robot</description>
+  <description>Launch files for a simulated coordinating fleet: the core simulation plus the radio, coordinator and agents per robot</description>
   <maintainer email="appuser@todo.todo">appuser</maintainer>
   <license>Apache-2.0</license>
 
@@ -14,7 +14,7 @@
   <exec_depend>amiga_lora</exec_depend>
   <exec_depend>amiga_comms</exec_depend>
   <exec_depend>amiga_coordinator</exec_depend>
-  <exec_depend>amiga_shedding_agents</exec_depend>
+  <exec_depend>amiga_coordination_agents</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 

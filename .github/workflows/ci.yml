@@ -30,8 +30,8 @@ jobs:
       image: ros:humble-ros-base
     steps:
       # The core at the workspace root, then this repo under external/, which
-      # is where `make deps-paper` puts it. CORE_REF (a repository variable)
-      # picks the core branch; main otherwise.
+      # is where `make deps-coordination` puts it. CORE_REF (a repository
+      # variable) picks the core branch; main otherwise.
       - uses: actions/checkout@v4
         with:
           repository: ucmercedrobotics/amiga-ros2-bridge
@@ -39,7 +39,7 @@ jobs:
           submodules: recursive
       - uses: actions/checkout@v4
         with:
-          path: external/amiga-task-shedding
+          path: external/amiga-ros2-coordination
 
       - name: Cache BehaviorTree.ROS2 underlay
         uses: actions/cache@v4
@@ -53,7 +53,7 @@ jobs:
       # needs at run time; its test skips when the simulation is absent.
       - name: Build and test
         env:
-          PACKAGE_LIST: external/amiga-task-shedding/ci/packages.txt
+          PACKAGE_LIST: external/amiga-ros2-coordination/ci/packages.txt
           EXTRA_SKIP_KEYS: amiga_gazebo
         run: ./scripts/ci/run_tests.sh
 
@@ -62,7 +62,7 @@ jobs:
       - name: ament linters (advisory)
         continue-on-error: true
         env:
-          PACKAGE_LIST: external/amiga-task-shedding/ci/packages.txt
+          PACKAGE_LIST: external/amiga-ros2-coordination/ci/packages.txt
           LINTERS: only
           SKIP_ROSDEP: "1"
           SKIP_UNDERLAY: "1"
