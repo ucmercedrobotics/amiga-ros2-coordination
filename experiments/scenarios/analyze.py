@@ -77,9 +77,9 @@ def _default_xsd():
     try:
         from ament_index_python.packages import get_package_share_directory
 
-        share = get_package_share_directory("amiga_ros2_behavior_tree")
+        share = get_package_share_directory("amiga_behavior_tree")
     except Exception:  # noqa: BLE001 - PackageNotFoundError, or no ament at all
-        return "/amiga-ros2-bridge/amiga_ros2_behavior_tree/schemas/amiga_btcpp.xsd"
+        return "/amiga-ros2-bridge/amiga_behavior_tree/schemas/amiga_btcpp.xsd"
     return os.path.join(share, "schemas", "amiga_btcpp.xsd")
 
 

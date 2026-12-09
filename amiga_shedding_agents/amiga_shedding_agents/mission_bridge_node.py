@@ -49,7 +49,7 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
 
-from amiga_ros2_comms.codec import TASK_NONE
+from amiga_comms.codec import TASK_NONE
 
 from amiga_bt_replanning.mission import mission_tasks
 from amiga_bt_replanning.runtime import spin

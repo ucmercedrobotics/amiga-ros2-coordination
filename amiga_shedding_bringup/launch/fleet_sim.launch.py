@@ -2,7 +2,7 @@
 radio, the coordinator and the agents.
 
 The robots themselves -- Gazebo, the hardware shims, Nav2, the arm, the
-behaviour tree -- come from ``amiga_ros2_gazebo``'s ``sim_bringup.launch.py``,
+behaviour tree -- come from ``amiga_gazebo``'s ``sim_bringup.launch.py``,
 included unchanged; every argument it declares can be given here and is passed
 through. This file adds what the paper needs on top:
 
@@ -146,7 +146,7 @@ def coordination_nodes(
         # ports that decline every question, so a fleet of those would announce
         # and never bid. See sim_node.py.
         Node(
-            package="amiga_ros2_coordinator",
+            package="amiga_coordinator",
             executable="coordinator_sim",
             namespace=ns,
             output="screen",
@@ -245,7 +245,7 @@ def launch_setup(context, *args, **kwargs):
     actions = [
         SetParameter(name="use_sim_time", value=True),
         # The robots, unchanged. Every argument on the command line reaches it.
-        _include("amiga_ros2_gazebo", "sim_bringup.launch.py"),
+        _include("amiga_gazebo", "sim_bringup.launch.py"),
     ]
 
     # ── One virtual radio medium for the whole fleet ──────────────────────

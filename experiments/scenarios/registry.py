@@ -27,7 +27,7 @@ Two harnesses, two dictionaries, one file:
                        text as well are each supposed to produce.
 
 Deliberately pure data and pure functions, no ROS and no import of
-`amiga_ros2_comms` or `amiga_ros2_coordinator`. Both packages are themselves
+`amiga_comms` or `amiga_coordinator`. Both packages are themselves
 free of rclpy (`ports/reasoning.py` says so of itself, and this module holds
 itself to the same bar for the same reason), but they are ROS-ament packages
 addressed through the workspace layout, not pip-installed, and resolving that

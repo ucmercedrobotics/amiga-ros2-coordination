@@ -43,7 +43,7 @@ bool   our_bid_unknown
 ---
 # Response
 # One of exactly three revisions, named by string because ROS IDL has no
-# unions. amiga_ros2_coordinator/vocabulary/schema.py is the authority on what
+# unions. amiga_coordinator/vocabulary/schema.py is the authority on what
 # they mean, and its client refuses anything that is not one of them.
 #
 #   keep      the note changes nothing; bid as fitness decided

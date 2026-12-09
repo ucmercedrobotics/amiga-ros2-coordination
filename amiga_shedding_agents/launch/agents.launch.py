@@ -59,7 +59,7 @@ def generate_launch_description() -> LaunchDescription:
                 "vlm_image_topic",
                 default_value="/oak0/rgb/image_raw",
                 description="Camera the VLM looks through. The Oak-D front "
-                "camera by default -- what amiga_ros2_oakd publishes, and what "
+                "camera by default -- what amiga_oakd publishes, and what "
                 "the Gazebo shim republishes under the same name.",
             ),
             *(

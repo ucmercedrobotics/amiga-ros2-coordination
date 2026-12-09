@@ -22,7 +22,7 @@
        and Target, which are the codec's, so that a task described in mission
        XML and a task announced on the radio cannot come to mean different
        things. -->
-  <depend>amiga_ros2_comms</depend>
+  <depend>amiga_comms</depend>
   <depend>amiga_vlm_interfaces</depend>
   <!-- The replanning loop these agents sit beside, and the libraries they use:
        mission vocabulary, tasks, model client, prompts, status. -->
@@ -34,7 +34,7 @@
   <test_depend>ament_pep257</test_depend>
   <test_depend>python3-pytest</test_depend>
   <!-- The mission schema and example missions, from its installed share. -->
-  <test_depend>amiga_ros2_behavior_tree</test_depend>
+  <test_depend>amiga_behavior_tree</test_depend>
   <test_depend>ament_index_python</test_depend>
 
   <export>

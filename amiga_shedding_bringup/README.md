@@ -3,7 +3,7 @@
 Launch files for a simulated task-shedding fleet.
 
 `fleet_sim.launch.py` includes the core simulation
-(`amiga_ros2_gazebo`'s `sim_bringup.launch.py`) unchanged and adds, per robot,
+(`amiga_gazebo`'s `sim_bringup.launch.py`) unchanged and adds, per robot,
 the LoRa bridge, the reliability node, the mission bridge and the coordinator,
 plus the agents with `launch_agents:=true`. Every argument `sim_bringup` takes
 can be given here too.

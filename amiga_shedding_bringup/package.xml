@@ -10,10 +10,10 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <!-- From amiga-ros2-sim (`make deps-sim` in the core). -->
-  <exec_depend>amiga_ros2_gazebo</exec_depend>
+  <exec_depend>amiga_gazebo</exec_depend>
   <exec_depend>amiga_lora</exec_depend>
-  <exec_depend>amiga_ros2_comms</exec_depend>
-  <exec_depend>amiga_ros2_coordinator</exec_depend>
+  <exec_depend>amiga_comms</exec_depend>
+  <exec_depend>amiga_coordinator</exec_depend>
   <exec_depend>amiga_shedding_agents</exec_depend>
 
   <test_depend>python3-pytest</test_depend>

@@ -50,7 +50,7 @@ The planner only waits for triage's verdict when it runs with
 ```
 
 `bt_runner` publishes `/bt/status_change` itself — see `FaultReporter` in
-`amiga_ros2_behavior_tree`. Leaf failures only, one per node per interval, plus
+`amiga_behavior_tree`. Leaf failures only, one per node per interval, plus
 a mission-level event when the whole tree returns. The topic is
 `TRANSIENT_LOCAL`, so an agent that starts *because of* a fault still sees it.
 

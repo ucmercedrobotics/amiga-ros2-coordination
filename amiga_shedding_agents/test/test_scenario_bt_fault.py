@@ -28,7 +28,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from amiga_bt_replanning.mission import mission_tasks  # noqa: E402
-from amiga_ros2_comms.codec import (  # noqa: E402
+from amiga_comms.codec import (  # noqa: E402
     Capability,
     Target,
     cap_mask,
@@ -45,7 +45,7 @@ def _bt_examples():
     try:
         from ament_index_python.packages import get_package_share_directory
 
-        share = get_package_share_directory("amiga_ros2_behavior_tree")
+        share = get_package_share_directory("amiga_behavior_tree")
     except Exception:  # noqa: BLE001 - PackageNotFoundError, or no ament at all
         return ""
     return os.path.join(share, "examples")
@@ -94,7 +94,7 @@ def fault_events():
         [
             "ros2",
             "launch",
-            "amiga_ros2_behavior_tree",
+            "amiga_behavior_tree",
             "failure_scenario.launch.py",
             "fail_goals:=[10]",
             "failure_mode:=nav_failed",
@@ -262,7 +262,7 @@ def test_the_demo_fault_sheds_work_some_other_robot_could_actually_do(tmp_path):
     original_plan, _ = _frames(DEMO_SOURCE)
     assert plan == original_plan, "the plan must be untouched; only the map differs"
 
-    from amiga_ros2_coordinator.adapters.nav_ports import parse_orchard
+    from amiga_coordinator.adapters.nav_ports import parse_orchard
 
     mine, _ = parse_orchard(crippled_orchard.decode())
     assert DEMO_HIDDEN_TREE not in mine, "the failing robot can still get there"

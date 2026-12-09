@@ -55,13 +55,13 @@ sys.path.insert(0, _HERE)
 for _pkg in (
     "amiga_bt_replanning",
     "amiga_shedding_agents",
-    "amiga_ros2_comms",
-    "amiga_ros2_coordinator",
+    "amiga_comms",
+    "amiga_coordinator",
 ):
     sys.path.insert(0, os.path.join(_REPO_ROOT, _pkg))
 
 from amiga_shedding_agents import policy, taxonomy  # noqa: E402
-from amiga_ros2_comms.codec import CAPABILITY_BY_ELEMENT, ReasonCode  # noqa: E402
+from amiga_comms.codec import CAPABILITY_BY_ELEMENT, ReasonCode  # noqa: E402
 
 from registry import FLEET_SCENARIOS, git_sha  # noqa: E402
 

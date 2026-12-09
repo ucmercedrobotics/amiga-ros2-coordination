@@ -49,12 +49,12 @@ jobs:
             /opt/underlay_ws/install
           key: underlay-humble-${{ hashFiles('scripts/ci/build_underlay.sh') }}
 
-      # amiga_ros2_gazebo is the simulation, which only fleet_sim.launch.py
+      # amiga_gazebo is the simulation, which only fleet_sim.launch.py
       # needs at run time; its test skips when the simulation is absent.
       - name: Build and test
         env:
           PACKAGE_LIST: external/amiga-task-shedding/ci/packages.txt
-          EXTRA_SKIP_KEYS: amiga_ros2_gazebo
+          EXTRA_SKIP_KEYS: amiga_gazebo
         run: ./scripts/ci/run_tests.sh
 
       # Advisory, as in the core: the ament linters report the existing debt

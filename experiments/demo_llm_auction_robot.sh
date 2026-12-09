@@ -22,7 +22,7 @@
 # stamped on every frame it sends. It MUST be unique across machines: two
 # robots sharing a node_id have each other's real transmissions silently
 # discarded as self-echoes by the reliability layer (rx_self in
-# amiga_ros2_comms/amiga_ros2_comms/reliability/session.py), which looks
+# amiga_comms/amiga_comms/reliability/session.py), which looks
 # exactly like the radios not working when they actually are.
 #
 # Usage:
@@ -59,7 +59,7 @@ LOG_DIR="/tmp/llm-demo-logs/robot${ROBOT_ID}"
 # comment on why that was a bottleneck worth avoiding).
 # The mission payloads ship with the behaviour tree; read them from its
 # installed share directory, so this works from any checkout.
-EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_ros2_behavior_tree 2>/dev/null)/share/amiga_ros2_behavior_tree/examples}"
+EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_behavior_tree 2>/dev/null)/share/amiga_behavior_tree/examples}"
 MISSION_BINS=(
     "${EXAMPLES_DIR}/sample_20_64.bin"
     "${EXAMPLES_DIR}/sample_22_66.bin"
@@ -82,7 +82,7 @@ cd "$PROJECT_PATH" || exit 1
 # actually start, not a loose substring, so teardown never kills its own
 # caller and never misses an orphan.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -183,7 +183,7 @@ tmux send-keys -t "$SESSION:sim" \
 
 tmux new-window -t "$SESSION" -n bt
 tmux send-keys -t "$SESSION:bt" \
-    "ros2 launch amiga_ros2_behavior_tree bt.launch.py port:=${BASE_PORT} 2>&1 | tee ${LOG_DIR}/bt.log" C-m
+    "ros2 launch amiga_behavior_tree bt.launch.py port:=${BASE_PORT} 2>&1 | tee ${LOG_DIR}/bt.log" C-m
 
 tmux new-window -t "$SESSION" -n agents
 tmux send-keys -t "$SESSION:agents" \

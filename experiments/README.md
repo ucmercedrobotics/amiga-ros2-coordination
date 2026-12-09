@@ -8,7 +8,7 @@ package. Run them from inside the container (`make bash`) after a full
 | --- | --- |
 | `scenarios/registry.py` | The pre-registration: every scenario, its ground truth and how a trial is scored. |
 | `scenarios/research_harness.py` | Single-robot scenarios against the real planner, arbiter and world state. |
-| `scenarios/fleet_harness.py` | Fleet scenarios on an in-process fleet (`fleet_rig.py` in `amiga_ros2_coordinator/test/`). |
+| `scenarios/fleet_harness.py` | Fleet scenarios on an in-process fleet (`fleet_rig.py` in `amiga_coordinator/test/`). |
 | `scenarios/analyze.py` | Scores a `results.jsonl` against the registry. |
 | `scenarios/check_fleet_no_model.py` | Recomputes the fleet no-model column without running a fleet. |
 | `scenarios/test_registry.py`, `scenarios/test_analyze.py` | Tests for the two files above; the baseline script runs them first. |

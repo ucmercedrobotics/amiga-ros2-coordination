@@ -37,7 +37,7 @@ sys.path.insert(0, PACKAGE_ROOT)
 from amiga_bt_replanning.mission import mission_tasks, ontology  # noqa: E402
 from amiga_bt_replanning.runtime import policy as core_policy  # noqa: E402
 from amiga_shedding_agents import policy  # noqa: E402
-from amiga_ros2_comms.codec import (  # noqa: E402
+from amiga_comms.codec import (  # noqa: E402
     Capability,
     ReasonCode,
     Target,
@@ -48,7 +48,7 @@ from ament_index_python.packages import get_package_share_directory  # noqa: E40
 
 #: The example missions ship with the behaviour tree, in the core.
 EXAMPLES = os.path.join(
-    get_package_share_directory("amiga_ros2_behavior_tree"), "examples"
+    get_package_share_directory("amiga_behavior_tree"), "examples"
 )
 
 

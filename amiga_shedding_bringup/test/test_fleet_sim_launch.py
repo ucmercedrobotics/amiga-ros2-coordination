@@ -34,9 +34,9 @@ def _core_sim_bringup():
     try:
         from ament_index_python.packages import get_package_share_directory
 
-        share = get_package_share_directory("amiga_ros2_gazebo")
+        share = get_package_share_directory("amiga_gazebo")
     except Exception:
-        pytest.skip("amiga_ros2_gazebo is not installed")
+        pytest.skip("amiga_gazebo is not installed")
     return os.path.join(share, "launch", "sim_bringup.launch.py")
 
 

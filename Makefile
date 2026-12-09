@@ -23,7 +23,7 @@ VLM_URL?=http://localhost:8001/v1/chat/completions
 TRIALS?=5
 
 coordinator:
-	ros2 launch amiga_ros2_coordinator coordinator.launch.py \
+	ros2 launch amiga_coordinator coordinator.launch.py \
 		node_id:=${NODE_ID}
 
 # The core simulation plus a radio, a coordinator and, with AGENTS=true, the

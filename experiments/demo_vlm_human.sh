@@ -90,7 +90,7 @@ LOG_DIR="/tmp/vlm-demo-logs"
 # other way, so index order would send them across the field past each other.
 # The mission payloads ship with the behaviour tree; read them from its
 # installed share directory, so this works from any checkout.
-EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_ros2_behavior_tree 2>/dev/null)/share/amiga_ros2_behavior_tree/examples}"
+EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_behavior_tree 2>/dev/null)/share/amiga_behavior_tree/examples}"
 
 # What the robots are out here to do. Same three aisles either way; what
 # changes is the work at each tree, and therefore what can go wrong with it.
@@ -192,7 +192,7 @@ cd "$PROJECT_PATH" || exit 1
 # matches any shell whose own arguments happen to mention it -- including the
 # one that called this function, which it then kills.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -301,7 +301,7 @@ cat <<BANNER
   spot ${blocked_ns} must reach before it can approach that tree. A person blocks
   that pose and leaves the lane open; a truck lies across the lane, so nothing
   further down the aisle is reachable either. OBSTRUCTION=person|truck|none picks.
-  To move it by hand: amiga_ros2_gazebo/scripts/spawn_${OBSTRUCTION}.py
+  To move it by hand: amiga_gazebo/scripts/spawn_${OBSTRUCTION}.py
 BANNER
 fi
 cat <<BANNER
@@ -337,7 +337,7 @@ for i in $(seq 1 "$ROBOT_COUNT"); do
     port=$((BASE_PORT + i - 1))
     tmux new-window -t "$SESSION" -n "bt${i}"
     tmux send-keys -t "$SESSION:bt${i}" \
-        "ros2 launch amiga_ros2_behavior_tree bt.launch.py namespace:=${ns} port:=${port} 2>&1 | tee ${LOG_DIR}/bt${i}.log" C-m
+        "ros2 launch amiga_behavior_tree bt.launch.py namespace:=${ns} port:=${port} 2>&1 | tee ${LOG_DIR}/bt${i}.log" C-m
 done
 
 # The window this demo is actually about. Everything the agents log lands in

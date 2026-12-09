@@ -11,7 +11,7 @@
 # well and fails only when it tries to SAMPLE one -- the real
 # "No point cloud available." that pistachio_leaf_segmentation.py logs, from
 # the shared mock failure vocabulary in
-# amiga_ros2_behavior_tree/include/.../mocks/failure_modes.hpp. The fault
+# amiga_behavior_tree/include/.../mocks/failure_modes.hpp. The fault
 # reaches the pipeline on the real /bt/status_change topic bt_runner's own
 # FaultReporter publishes. Nothing here injects a topic or service by hand.
 #
@@ -86,7 +86,7 @@ LOG_DIR="/tmp/llm-demo-logs"
 # an aisle or a tree with each other.
 # The mission payloads ship with the behaviour tree; read them from its
 # installed share directory, so this works from any checkout.
-EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_ros2_behavior_tree 2>/dev/null)/share/amiga_ros2_behavior_tree/examples}"
+EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_behavior_tree 2>/dev/null)/share/amiga_behavior_tree/examples}"
 MISSION_BINS=(
     "${EXAMPLES_DIR}/sample_aisle6.bin"
     "${EXAMPLES_DIR}/sample_aisle4.bin"
@@ -117,7 +117,7 @@ MISSION_BINS=(
 # instead. That produced a real fault and a real escalation, but the robot's
 # evidence read "GetTreeInfo returned empty result for tree 20" -- which is
 # indistinguishable, from inside that robot, from the tree not existing at all.
-# Triage dropped the task, exactly as amiga_ros2_coordinator/docs/coordinator.md
+# Triage dropped the task, exactly as amiga_coordinator/docs/coordinator.md
 # says it should ("a spray task on a felled tree" is not worth a peer's time),
 # and the auction never ran. The lesson is in mocks/failure_modes.hpp, which
 # labels each mode permanent or not for precisely this reason.
@@ -146,7 +146,7 @@ cd "$PROJECT_PATH" || exit 1
 # actually starts: the gz server's argv[0] is literally `ign`, and a launch is
 # always exec'd through .../bin/ros2.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -311,7 +311,7 @@ for i in $(seq 1 "$ROBOT_COUNT"); do
     [ -n "$ns" ] && ns_arg="namespace:=${ns}"
     tmux new-window -t "$SESSION" -n "bt${i}"
     tmux send-keys -t "$SESSION:bt${i}" \
-        "ros2 launch amiga_ros2_behavior_tree bt.launch.py ${ns_arg} port:=${port} 2>&1 | tee ${LOG_DIR}/bt${i}.log" C-m
+        "ros2 launch amiga_behavior_tree bt.launch.py ${ns_arg} port:=${port} 2>&1 | tee ${LOG_DIR}/bt${i}.log" C-m
 done
 
 # The decision story off /rosout, everything else dropped -- same pane the

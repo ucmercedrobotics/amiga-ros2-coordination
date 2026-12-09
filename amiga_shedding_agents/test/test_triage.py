@@ -21,7 +21,7 @@ import json
 import pytest
 
 from amiga_shedding_agents import triage_node as tn
-from amiga_ros2_comms.codec import Capability, Target, TargetKind, cap_mask
+from amiga_comms.codec import Capability, Target, TargetKind, cap_mask
 
 
 class _Inline:

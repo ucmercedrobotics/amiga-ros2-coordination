@@ -84,12 +84,12 @@ _REPO_ROOT = _HERE.parents[2]
 
 # registry.py and research_harness.py (for ARMS) live next to this file.
 sys.path.insert(0, str(_HERE.parent))
-# fleet_rig.py and fakes.py live in amiga_ros2_coordinator/test/, and import
-# `amiga_ros2_coordinator....` themselves, so both the coordinator package's
+# fleet_rig.py and fakes.py live in amiga_coordinator/test/, and import
+# `amiga_coordinator....` themselves, so both the coordinator package's
 # own root and its test/ directory need to be on the path -- the same two
 # entries fleet_rig.py's own module docstring assumes a caller has made.
-sys.path.insert(0, str(_REPO_ROOT / "amiga_ros2_coordinator"))
-sys.path.insert(0, str(_REPO_ROOT / "amiga_ros2_coordinator" / "test"))
+sys.path.insert(0, str(_REPO_ROOT / "amiga_coordinator"))
+sys.path.insert(0, str(_REPO_ROOT / "amiga_coordinator" / "test"))
 
 import rclpy  # noqa: E402
 from rclpy.node import Node  # noqa: E402
@@ -102,20 +102,20 @@ import fleet_rig  # noqa: E402
 from registry import FLEET_SCENARIOS, git_sha  # noqa: E402
 from research_harness import ARMS  # noqa: E402
 
-from amiga_ros2_comms.codec import (  # noqa: E402
+from amiga_comms.codec import (  # noqa: E402
     CAPABILITY_BY_ELEMENT,
     ReasonCode,
     Target,
 )
-from amiga_ros2_coordinator.adapters.triage_client import (  # noqa: E402
+from amiga_coordinator.adapters.triage_client import (  # noqa: E402
     _DISPOSITIONS,
     _peers_json,
 )
-from amiga_ros2_coordinator.ports.reasoning import (
+from amiga_coordinator.ports.reasoning import (
     CapabilityAwareInterpreter,
 )  # noqa: E402
-from amiga_ros2_coordinator.vocabulary.model import Task  # noqa: E402
-from amiga_ros2_coordinator.vocabulary.schema import (  # noqa: E402
+from amiga_coordinator.vocabulary.model import Task  # noqa: E402
+from amiga_coordinator.vocabulary.schema import (  # noqa: E402
     AddTask,
     DropTask,
     LocalDisposition,
@@ -150,7 +150,7 @@ def _cap_mask(names) -> int:
 
     The one translation `registry.py` deliberately does not do itself -- see
     its module docstring -- because doing it here, in the file that already
-    has to import `amiga_ros2_comms`/`amiga_ros2_coordinator` to drive a real
+    has to import `amiga_comms`/`amiga_coordinator` to drive a real
     `Fleet`, is what lets `registry.py` stay importable with neither.
     """
     mask = 0
@@ -347,7 +347,7 @@ def _llm_action(context, scenario: dict):
     which spends a second model call this study is not measuring. That call's
     answer is never read here; it costs latency, not correctness.
     """
-    from amiga_ros2_coordinator.adapters.triage_client import TriageClient
+    from amiga_coordinator.adapters.triage_client import TriageClient
 
     node = Node("fleet_harness_triage_client")
     fault_pub = node.create_publisher(String, "/bt/status_change", 10)

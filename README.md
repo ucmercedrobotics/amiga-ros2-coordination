@@ -10,14 +10,14 @@ and the LoRa transport all come from there.
 
 | Package | What it is |
 | --- | --- |
-| [`amiga_ros2_comms`](amiga_ros2_comms/README.md) | The coordination message codec and the reliability layer over the LoRa link. |
-| [`amiga_ros2_coordinator`](amiga_ros2_coordinator/README.md) | The contract-net auction that lets a fleet shed and absorb tasks. |
+| [`amiga_comms`](amiga_comms/README.md) | The coordination message codec and the reliability layer over the LoRa link. |
+| [`amiga_coordinator`](amiga_coordinator/README.md) | The contract-net auction that lets a fleet shed and absorb tasks. |
 | [`amiga_shedding_agents`](amiga_shedding_agents/README.md) | Triage, note interpretation and the mission bridge. |
 | [`amiga_shedding_interfaces`](amiga_shedding_interfaces) | The two services the coordinator calls on the agents. |
 | [`amiga_shedding_bringup`](amiga_shedding_bringup/README.md) | The simulated fleet: the core simulation plus this stack per robot. |
 | [`experiments`](experiments/README.md) | Scenario harnesses, the baseline script and the demos. |
 
-[`amiga_ros2_coordinator/docs/coordinator.md`](amiga_ros2_coordinator/docs/coordinator.md)
+[`amiga_coordinator/docs/coordinator.md`](amiga_coordinator/docs/coordinator.md)
 describes how the pieces fit together end to end.
 
 ## Building

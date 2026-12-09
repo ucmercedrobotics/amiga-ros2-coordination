@@ -10,8 +10,8 @@ quietly answers the question the study exists to ask. Every test below checks
 one way this file could undermine its own premise, mechanically, rather than
 by a human re-reading six dictionaries and trusting themselves.
 
-Runs on bare Python. registry.py imports nothing from amiga_ros2_comms or
-amiga_ros2_coordinator -- see its module docstring for why -- so nothing here
+Runs on bare Python. registry.py imports nothing from amiga_comms or
+amiga_coordinator -- see its module docstring for why -- so nothing here
 needs a container, a colcon build, or rclpy on the path.
 """
 

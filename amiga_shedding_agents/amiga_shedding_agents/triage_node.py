@@ -71,7 +71,7 @@ from threading import Lock, Thread
 from typing import Dict, Optional
 
 from amiga_shedding_interfaces.srv import InterpretAnomaly
-from amiga_ros2_comms.codec import (
+from amiga_comms.codec import (
     CAPABILITY_BY_ELEMENT,
     PRIORITY_MAX,
     TASK_ID_MAX,
@@ -79,7 +79,7 @@ from amiga_ros2_comms.codec import (
     Target,
     TargetKind,
 )
-from amiga_ros2_comms.reliability.notes import (
+from amiga_comms.reliability.notes import (
     MAX_NOTE_FRAGMENTS,
     text_bytes_per_fragment,
 )

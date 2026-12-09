@@ -23,7 +23,7 @@ Two machines, two radios, one script, role picked at the command line::
     python3 experiments/lora_characterize.py initiator --serial-port /tmp/lora --node-id 1 --peer-id 2 --csv /tmp/lora_walk.csv
 
 Why GRANT/ACK and not HEARTBEAT: HEARTBEAT is broadcast and never
-acknowledged (see amiga_ros2_comms/codec/messages.py and
+acknowledged (see amiga_comms/codec/messages.py and
 reliability/addressing.py -- reliability follows addressing, and broadcast is
 never reliable), and it carries no send time, so "receive it on the other
 machine" alone can only show whether it arrived, not how long it took -- and
@@ -31,7 +31,7 @@ the two machines have no synchronised clock to diff against even if it did.
 GRANT is the one message type this stack ever sends reliably: the initiator's
 ``ReliabilitySession.send_reliable()`` stamps it, sends it, and resolves a
 Future only once the ACK comes back (or the retransmit budget runs out) --
-see amiga_ros2_comms/reliability/session.py. Timing that Future measures the
+see amiga_comms/reliability/session.py. Timing that Future measures the
 same round trip a real auction's GRANT takes to close, through the same
 retransmit/backoff logic, over the real radio. The responder side needs no
 code of its own: any ReliabilityNode auto-ACKs a GRANT addressed to its
@@ -67,7 +67,7 @@ import time
 from datetime import datetime, timezone
 
 #: CoordinatorParams.announce_window_sec's default (see
-#: amiga_ros2_coordinator/engine/coordinator.py). Hardcoded, not imported --
+#: amiga_coordinator/engine/coordinator.py). Hardcoded, not imported --
 #: `plot` is meant to also run on a laptop with just the CSV and no ROS
 #: workspace built. Override with --announce-window-sec if the fleet is
 #: configured differently.
@@ -126,7 +126,7 @@ def _make_bridge_and_reliability(args):
     from rclpy.parameter import Parameter
 
     from amiga_lora.bridge_node import LoRaBridge
-    from amiga_ros2_comms.reliability.node import ReliabilityNode
+    from amiga_comms.reliability.node import ReliabilityNode
 
     bridge = LoRaBridge(
         parameter_overrides=[
@@ -182,7 +182,7 @@ def run_responder(args) -> None:
         f"responder up as node_id={args.node_id} on {args.serial_port}: "
         "every GRANT addressed to this id is auto-ACKed by the reliability "
         "layer, so there is nothing else for this role to do -- see "
-        "amiga_ros2_comms/reliability/session.py."
+        "amiga_comms/reliability/session.py."
     )
     reliability.create_timer(
         args.status_period_sec,
@@ -205,7 +205,7 @@ def run_initiator(args) -> None:
     from rclpy.executors import MultiThreadedExecutor
     from rclpy.node import Node
 
-    from amiga_ros2_comms.codec import Grant
+    from amiga_comms.codec import Grant
 
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     rclpy.init()

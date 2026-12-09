@@ -64,7 +64,7 @@ LOG_DIR="/tmp/missing-tree-demo-logs"
 
 # The mission payloads ship with the behaviour tree; read them from its
 # installed share directory, so this works from any checkout.
-EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_ros2_behavior_tree 2>/dev/null)/share/amiga_ros2_behavior_tree/examples}"
+EXAMPLES_DIR="${EXAMPLES_DIR:-$(ros2 pkg prefix amiga_behavior_tree 2>/dev/null)/share/amiga_behavior_tree/examples}"
 MISSION_BIN="${EXAMPLES_DIR}/sample_aisle2.bin"
 MISSION_AISLE=2
 
@@ -87,7 +87,7 @@ cd "$PROJECT_PATH" || exit 1
 # matches any shell whose own arguments happen to mention it -- including the
 # one that called this function, which it then kills.
 GZ_PATTERN='^ign gazebo'
-LAUNCH_PATTERN='bin/ros2 launch amiga_(ros2_gazebo|ros2_behavior_tree|shedding_bringup)'
+LAUNCH_PATTERN='bin/ros2 launch amiga_(gazebo|behavior_tree|shedding_bringup)'
 
 teardown() {
     tmux kill-session -t "$SESSION" 2>/dev/null
@@ -179,7 +179,7 @@ tmux send-keys -t "$SESSION:sim" \
 
 tmux new-window -t "$SESSION" -n bt1
 tmux send-keys -t "$SESSION:bt1" \
-    "ros2 launch amiga_ros2_behavior_tree bt.launch.py port:=${BASE_PORT} 2>&1 | tee ${LOG_DIR}/bt1.log" C-m
+    "ros2 launch amiga_behavior_tree bt.launch.py port:=${BASE_PORT} 2>&1 | tee ${LOG_DIR}/bt1.log" C-m
 
 # The window this demo is actually about: the same /rosout decision story the
 # multi-robot demos read, off an un-namespaced fleet of one -- see

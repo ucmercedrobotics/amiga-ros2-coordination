@@ -19,7 +19,7 @@ string local_attempts
 uint16 task_id
 # Mask of the behaviour-tree action types the task's subtree uses -- a set, not
 # one action, because approaching a tree and sampling it are two and a robot
-# with either alone cannot do the work. Bit indices are amiga_ros2_comms
+# with either alone cannot do the work. Bit indices are amiga_comms
 # codec.Capability, which is the ActionGroup of amiga_btcpp.xsd.
 uint16 required_capabilities
 # Where the work is, in the terms the behaviour tree names places:
@@ -41,7 +41,7 @@ string peers_json
 # Response
 # One of exactly three actions, named by string rather than modelled as a union
 # because ROS IDL has no unions. The coordinator refuses anything else --
-# amiga_ros2_coordinator/schema.py is the authority on what these mean.
+# amiga_coordinator/schema.py is the authority on what these mean.
 #
 #   re_delegate  shed the task to the fleet: announce, collect bids, grant
 #   add_task     take on new work discovered while diagnosing
