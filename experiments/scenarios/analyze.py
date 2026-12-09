@@ -71,6 +71,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from registry import FLEET_SCENARIOS, SINGLE_SCENARIOS  # noqa: E402
 
+
 # The schema bt.cpp validates against: the behaviour tree's installed copy,
 # unless AMIGA_XSD_PATH says otherwise.
 def _default_xsd():
